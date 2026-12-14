@@ -28,7 +28,7 @@ android {
     namespace = "app.lawnchair.lawnicons"
 
     defaultConfig {
-        applicationId = "app.lawnchair.lawnicons"
+        applicationId = "app.lawnchair.lawnicons.white"
         minSdk = 26
         targetSdk = compileSdk
         versionCode = 27
@@ -74,7 +74,7 @@ android {
     productFlavors {
         create("app") {
             dimension = "product"
-            resValue("string", "apps_name", "Lawnicons")
+            resValue("string", "apps_name", "Lawnicons White")
         }
     }
     sourceSets.getByName("app") {

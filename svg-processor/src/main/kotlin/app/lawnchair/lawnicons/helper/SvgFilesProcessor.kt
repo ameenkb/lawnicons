@@ -86,8 +86,8 @@ object SvgFilesProcessor {
             val targetFile = XmlUtil.getFileWithExtension(vectorTargetPath)
             val fileOutputStream = FileOutputStream(targetFile)
             Svg2Vector.parseSvgToXml(svgSource, fileOutputStream)
-            val fg = "@color/primaryForeground"
-            val bg = "@color/primaryBackground"
+            val fg = "@android:color/white"
+            val bg = "@android:color/transparent"
             try {
                 updateXmlPath(targetFile, "android:strokeColor", fg)
                 updateXmlPath(targetFile, "android:fillColor", fg)
@@ -119,7 +119,7 @@ object SvgFilesProcessor {
             .addAttribute("android:drawable", bgColor)
         root.addElement("foreground").addElement("layer-list").addElement("item")
             .addElement("inset")
-            .addAttribute("android:inset", "32%")
+            .addAttribute("android:inset", "24%")
             .addAttribute(
                 "android:drawable",
                 "@drawable/" + FilenameUtils.getBaseName(foregroundXml),

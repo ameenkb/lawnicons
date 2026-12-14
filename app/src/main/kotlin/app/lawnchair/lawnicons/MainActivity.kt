@@ -82,8 +82,7 @@ class MainActivity : ComponentActivity() {
     ) {
         val intent = Intent()
 
-        val primaryForegroundColor = context.getColor(R.color.primaryForeground)
-        val primaryBackgroundColor = context.getColor(R.color.primaryBackground)
+        val primaryForegroundColor = context.getColor(android.R.color.white)
 
         val drawable: Drawable? =
             ResourcesCompat.getDrawable(context.resources, iconInfo.drawableId, theme)?.mutate()
@@ -97,8 +96,6 @@ class MainActivity : ComponentActivity() {
             val targetBitmapSize = 192
             val bitmap = createBitmap(targetBitmapSize, targetBitmapSize)
             val canvas = Canvas(bitmap)
-
-            canvas.drawColor(primaryBackgroundColor)
 
             val foregroundDrawable = drawable.apply {
                 DrawableCompat.setTintList(this, ColorStateList.valueOf(primaryForegroundColor))
