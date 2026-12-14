@@ -23,11 +23,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Lawnchair Launcher 14 -->
-            <intent-filter>
-                <action android:name="app.lawnchair.icons.THEMED_ICON" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
             <!-- Lawnchair Launcher Legacy -->
             <intent-filter>
                 <action android:name="ch.deletescape.lawnchair.ICONPACK" />

@@ -28,10 +28,8 @@ import java.nio.file.Paths
 import java.nio.file.attribute.BasicFileAttributes
 import java.util.EnumSet
 import org.apache.commons.io.FileUtils
-import org.apache.commons.io.FilenameUtils
 import org.dom4j.Document
 import org.dom4j.DocumentException
-import org.dom4j.DocumentHelper
 
 object SvgFilesProcessor {
     private lateinit var sourceSvgPath: Path
@@ -87,7 +85,6 @@ object SvgFilesProcessor {
             val fileOutputStream = FileOutputStream(targetFile)
             Svg2Vector.parseSvgToXml(svgSource, fileOutputStream)
             val fg = "@android:color/white"
-            val bg = "@android:color/transparent"
             try {
                 updateXmlPath(targetFile, "android:strokeColor", fg)
                 updateXmlPath(targetFile, "android:fillColor", fg)
@@ -95,43 +92,17 @@ object SvgFilesProcessor {
             } catch (e: DocumentException) {
                 throw RuntimeException(e)
             }
-            createAdaptive(targetFile, bg)
+            createPlainIcon(targetFile)
         } else {
             println("Skipping file as its not svg " + svgSource.fileName)
         }
     }
 
+    // Plain line icon with no background layer. The "_foreground" copy is used by the app UI.
     @Throws(IOException::class)
-    private fun createAdaptive(xmlPath: String, bgColor: String) {
-        val foregroundXml = xmlPath.replace(".xml", "_foreground.xml")
-        val foregroundFile = FileUtils.getFile(foregroundXml)
-        foregroundFile.delete()
-        FileUtils.moveFile(
-            FileUtils.getFile(xmlPath),
-            foregroundFile,
-        )
-        val drawableName: String = FilenameUtils.getBaseName(xmlPath)
-        val resPath: String = FilenameUtils.getFullPath(xmlPath)
-        val document = DocumentHelper.createDocument()
-        val root = document.addElement("adaptive-icon")
-            .addAttribute("xmlns:android", "http://schemas.android.com/apk/res/android")
-        root.addElement("background")
-            .addAttribute("android:drawable", bgColor)
-        root.addElement("foreground").addElement("layer-list").addElement("item")
-            .addElement("inset")
-            .addAttribute("android:inset", "24%")
-            .addAttribute(
-                "android:drawable",
-                "@drawable/" + FilenameUtils.getBaseName(foregroundXml),
-            )
-        root.addElement("monochrome").addElement("layer-list").addElement("item")
-            .addElement("inset")
-            .addAttribute("android:inset", "28%")
-            .addAttribute(
-                "android:drawable",
-                "@drawable/" + FilenameUtils.getBaseName(foregroundXml),
-            )
-        XmlUtil.writeDocumentToFile(document, "$resPath$drawableName.xml")
+    private fun createPlainIcon(xmlPath: String) {
+        val foregroundFile = FileUtils.getFile(xmlPath.replace(".xml", "_foreground.xml"))
+        FileUtils.copyFile(FileUtils.getFile(xmlPath), foregroundFile)
     }
 
     private fun updateRootElement(xmlPath: String, key: String, value: String) {
