@@ -32,6 +32,7 @@ import org.dom4j.Document
 import org.dom4j.DocumentException
 
 object SvgFilesProcessor {
+    private const val ICON_INSET = "12%"
     private lateinit var sourceSvgPath: Path
     private lateinit var destinationVectorPath: Path
     fun process(sourceDirectory: String, destDirectory: String) {
@@ -98,11 +99,19 @@ object SvgFilesProcessor {
         }
     }
 
-    // Plain line icon with no background layer. The "_foreground" copy is used by the app UI.
+    // Plain line icon with no background layer. ICON_INSET is the empty margin on each side:
+    // raise it for smaller icons, lower it for bigger ones.
     @Throws(IOException::class)
     private fun createPlainIcon(xmlPath: String) {
+        val iconFile = FileUtils.getFile(xmlPath)
         val foregroundFile = FileUtils.getFile(xmlPath.replace(".xml", "_foreground.xml"))
-        FileUtils.copyFile(FileUtils.getFile(xmlPath), foregroundFile)
+        FileUtils.copyFile(iconFile, foregroundFile)
+        val xml = """<?xml version="1.0" encoding="UTF-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/${foregroundFile.nameWithoutExtension}"
+    android:inset="$ICON_INSET" />
+"""
+        FileUtils.writeStringToFile(iconFile, xml, "UTF-8")
     }
 
     private fun updateRootElement(xmlPath: String, key: String, value: String) {
